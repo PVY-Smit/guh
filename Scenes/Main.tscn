@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://Scripts/grid_floor.gd" id="2_grid"]
+
+[node name="Main" type="Node2D"]
+
+[node name="GridFloor" type="Node2D" parent="."]
+script = ExtResource("2_grid")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(320, 180)
