@@ -1,12 +1,20 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bgf8r3ykcx475"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="1_player"]
-[ext_resource type="Script" path="res://Scripts/grid_floor.gd" id="2_grid"]
+[ext_resource type="Script" path="res://Scripts/ground_tilemap.gd" id="2_ground_tilemap"]
+[ext_resource type="Script" uid="uid://du1lbnufre0ik" path="res://Scripts/environment_generator.gd" id="3_env_generator"]
+[ext_resource type="Script" path="res://Scripts/road_renderer.gd" id="4_roads"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1768271507]
 
-[node name="GridFloor" type="Node2D" parent="."]
-script = ExtResource("2_grid")
+[node name="GroundTileMap" type="TileMap" parent="." unique_id=644495645]
+script = ExtResource("2_ground_tilemap")
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Roads" type="Node2D" parent="."]
+script = ExtResource("4_roads")
+
+[node name="Environment" type="Node2D" parent="." unique_id=590941585]
+script = ExtResource("3_env_generator")
+
+[node name="Player" parent="." unique_id=426013613 instance=ExtResource("1_player")]
 position = Vector2(320, 180)
