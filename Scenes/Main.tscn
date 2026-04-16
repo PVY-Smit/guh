@@ -4,8 +4,12 @@
 [ext_resource type="Script" path="res://Scripts/ground_tilemap.gd" id="2_ground_tilemap"]
 [ext_resource type="Script" uid="uid://du1lbnufre0ik" path="res://Scripts/environment_generator.gd" id="3_env_generator"]
 [ext_resource type="Script" path="res://Scripts/road_renderer.gd" id="4_roads"]
+[ext_resource type="Script" path="res://Scripts/world_layout.gd" id="5_world_layout"]
 
 [node name="Main" type="Node2D" unique_id=1768271507]
+
+[node name="WorldLayout" type="Node" parent="."]
+script = ExtResource("5_world_layout")
 
 [node name="GroundTileMap" type="TileMap" parent="." unique_id=644495645]
 script = ExtResource("2_ground_tilemap")
